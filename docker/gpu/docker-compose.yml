@@ -10,6 +10,8 @@ services:
     user: "1001:1001"  # Ensure container runs as UID 1001 (appuser)
     ports:
       - "8880:8880"
+    networks:
+      kokoro_api:
     environment:
       - PYTHONPATH=/app:/app/api
       - USE_GPU=true
@@ -19,8 +21,13 @@ services:
         reservations:
           devices:
             - driver: nvidia
-              count: all
+              count: 1
               capabilities: [gpu]
+              
+networks:
+  kokoro_api:
+    external:
+      name: shared_network
 
   # # Gradio UI service
   # gradio-ui:
